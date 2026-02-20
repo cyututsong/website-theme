@@ -1,0 +1,128 @@
+/* 
+Theme Name: Hello Elementor Child
+Theme URI: https://github.com/elementor/hello-theme-child/
+Description: Hello Elementor Child is a child theme of Hello Elementor, created by Elementor team
+Author: Elementor Team
+Author URI: https://elementor.com/
+Template: hello-elementor
+Version: 2.0.0
+Text Domain: hello-elementor-child
+License: GNU General Public License v3 or later.
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Tags: flexible-header, custom-colors, custom-menu, custom-logo, editor-style, featured-images, rtl-language-support, threaded-comments, translation-ready
+*/
+
+/* Add your custom styles here */
+
+
+
+/* Fonts Start */
+@font-face {
+  font-family: 'WhisperingSignature';
+  src: url('https://localhost/bestwishes/wp-content/fonts/whisperingsignature.woff2') format('woff2');
+    url('https://localhost/bestwishes/wp-content/fonts/whisperingsignature.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'BastligaOne';
+  src: url('https://localhost/bestwishes/wp-content/fonts/bastligaone.woff2') format('woff2');
+	url('https://localhost/bestwishes/wp-content/fonts/bastligaone.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+@font-face {
+  font-family: 'Futura';
+  src: url('https://localhost/bestwishes/wp-content/fonts/futura.woff2') format('woff2');
+	url('https://localhost/bestwishes/wp-content/fonts/futura.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'QuickLetter';
+  src: url('https://localhost/bestwishes/wp-content/fonts/quickletter.woff2') format('woff2');
+	url('https://localhost/bestwishes/wp-content/fonts/quickletter.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ArnoPro';
+  src: url('https://localhost/bestwishes/wp-content/fonts/arnopro.woff2') format('woff2');
+	url('https://localhost/bestwishes/wp-content/fonts/arnopro.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+/* Fonts Ends*/
+/* Global Css Start here */
+
+.btnCtaArrowEffect .elementor-button-link {
+    position: relative; 
+}
+
+.btnCtaArrowEffect .elementor-button-link span.elementor-button-icon {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    right: 20px; /* Adjust as needed */
+    transition: opacity 600ms ease, visibility 200ms ease;
+}
+
+.btnCtaArrowEffect .elementor-button-link:hover  {
+	  padding-right:50px!important;
+}
+
+.btnCtaArrowEffect .elementor-button-link:hover span.elementor-button-icon {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Global Css End here */
+
+
+/* Main Header CSS start here */
+
+.ctaBtn.Availnow {
+    background: #A6CDC6;
+    border-radius: 50px;
+    padding: 2px 10px 0px 10px;
+    transition: background 600ms ease-in-out;
+    margin-left: 4vw;
+}
+
+.ctaBtn.Availnow a {
+		color:#222!important;
+	  font-weight:600!important;
+}
+
+
+.ctaBtn.Availnow:hover {
+    background: #DDA853;
+}
+
+.ctaBtn.Availnow:hover a {
+		color:#fff!important;
+}
+
+/* Main Header CSS ends here */
+
+/* Home page CSS start here */
+
+
+.page-id-1582 .elementor-element-5996f51, .page-id-1582 .footer-width-fixer {
+    display: none;
+}
+
+/* Home page CSS ends here */
+
