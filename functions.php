@@ -79,5 +79,3 @@ function custom_login_template() {
 }
 add_action('init', 'custom_login_template');
 
-
-

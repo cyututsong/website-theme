@@ -39,9 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = wp_signon($creds, false);
 
     if (is_wp_error($user)) {
-
-        $login_error = $user->get_error_message();
-
+        // Always show custom generic message
+        $login_error = 'Invalid email or password. <a href="' . wp_lostpassword_url() . '">Lost your password?</a>';
     } else {
 
         // Ensure user session is properly set
@@ -63,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="<?php bloginfo('charset'); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <?php wp_head(); ?>
     <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/login-style.css">
@@ -75,16 +76,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="login-card">
         <img src="<?php echo $logo_url; ?>">
         <p>Welcome Back</p>
-        <?php if ($login_error): ?>
-            <div class="error"><?php echo $login_error; ?></div>
-        <?php endif; ?>
-
         <form method="post">
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
               <?php wp_nonce_field('custom_login_action', 'custom_login_nonce'); ?>
             <button type="submit">Login</button>
         </form>
+
+        <?php if (!empty($login_error)) : ?>
+            <div class="error"><?php echo wp_kses_post($login_error); ?></div>
+        <?php endif; ?>    
     </div>
 </div>
 
