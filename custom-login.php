@@ -23,18 +23,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ) {
         wp_die('Security check failed.');
     }
-
     // ✅ Sanitize inputs
     $username = sanitize_user($_POST['username']);
     $password = $_POST['password'];
-
     // ✅ Prepare credentials
     $creds = array(
         'user_login'    => $username,
         'user_password' => $password,
         'remember'      => true
     );
-
     // ✅ Sign user in
     $user = wp_signon($creds, false);
 
